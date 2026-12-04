@@ -1,6 +1,6 @@
 # Descripción General de Herramientas del Agente
 
-El agente de EpidBot tiene acceso a **332 herramientas registradas** para operaciones de datos, análisis, dashboards y colaboración. Las herramientas se descubren automáticamente — solo pregunte en lenguaje natural.
+El agente de EpidBot tiene acceso a **376 herramientas registradas** para operaciones de datos, análisis, dashboards, colaboración y priorización de filas de atención. Las herramientas se descubren automáticamente — solo pregunte en lenguaje natural.
 
 !!! note "Integridad de datos"
     Todas las descargas de DATASUS se escriben de forma atómica y validada; use `cleanup_defective_datafiles` para localizar y eliminar parquets corruptos/truncados (vea [Herramientas de Datos](data-tools.md)).
@@ -53,6 +53,10 @@ Herramientas para análisis de datos:
 | `compare_multiple_datasets` | Comparar datasets |
 | `flexible_data_quality_report` | Análisis de calidad de datos |
 
+### Priorización de Filas de Atención
+
+Catorce herramientas (Pro) que convierten la lista de espera de un hospital en una agenda auditable y optimizada: validación de datos con tamizaje de privacidad, el daño de esperar (riesgos en competencia), un índice de prioridad multicriterio con análisis de sensibilidad a los pesos, asignación de cupos por MILP bajo restricciones de equidad (con ruta de rechazo), programación de rutas de atención de múltiples pasos, simulación de eventos discretos y comparación directa de disciplinas, backtesting histórico, búsqueda de compromisos con NSGA-II y un informe de política reproducible — vea [Herramientas de Filas de Atención](care-queue-tools.md).
+
 ### Visualización
 
 Herramientas para generar gráficos:
@@ -65,6 +69,10 @@ Herramientas para generar gráficos:
 | `generate_comparison_plot` | Gráficos de comparación |
 | `generate_diagram` | Diagramas Mermaid |
 | `plot_raster_data` | Visualización de GeoTIFF/raster |
+
+### Fuentes de Datos Internacionales
+
+Mosqlimate, OMS, ECDC (+ Atlas), Banco Mundial, PAHO, HealthData.gov, Eurostat, UN Data, NZ Health, UKHSA, China CDC, Malaria Atlas Project, Pathoplexus, GADM y GBIF — vea [Herramientas de Datos Internacionales](international-data.md) y [Herramientas de Malaria Atlas](malaria-atlas-tools.md). Los nuevos datasets de vigilancia listos para usar (OpenDengue, Swiss BAG, Japan IDWR, Hong Kong CHP, China CDC Weekly, Singapore MOH/NEA, Malaysia MOH y la SRAG brasileña vía *epidatasets*) también están documentados allí.
 
 ### Base de Conocimiento
 
@@ -146,3 +154,9 @@ Las herramientas devuelven:
 - **Error**: Descripción de error amigable para el usuario
 
 Todas las llamadas a herramientas se registran en la sección Agent Thinking.
+
+## Documentación
+
+Documentación detallada por categoría de herramientas:
+
+- [Herramientas de Filas de Atención](care-queue-tools.md) - Priorización de listas de espera, asignación, simulación e informe de política (14 herramientas, Pro)

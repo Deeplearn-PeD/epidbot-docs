@@ -551,6 +551,28 @@ UK Health Security Agency dashboard data: `list_ukhsa_topics`, `list_ukhsa_topic
 | `search_china_cdc_articles` | Search China CDC Weekly articles |
 | `download_china_cdc_report` | Download report data |
 
+## Ready-to-Use Surveillance Datasets (epidatasets)
+
+Thirty-two tools over the [epidatasets](https://github.com/fccoelho/epidemiological-datasets) library: curated surveillance extracts that download straight to parquet — no API keys, atomic writes, catalogued like every other dataset. Brazilian SRAG is open to **all plans**; the other sources need **Pro** (`data_sources_all`).
+
+| Source (tools) | Coverage | Plan |
+|---|---|---|
+| `list_srag_resources`, `resolve_srag_municipality`, `download_srag_data`, `download_srag_weekly_counts` | Brazil — SRAG/Sivep-Gripe severe acute respiratory illness, line-level and weekly aggregates | all |
+| `list_opendengue_countries`, `download_opendengue_country_data`, `download_opendengue_global_data`, `download_opendengue_timeseries` | OpenDengue — dengue case counts for 40+ countries | Pro |
+| `list_swiss_bag_topics`, `list_swiss_bag_sets`, `list_swiss_bag_cantons`, `download_swiss_bag_data` | Switzerland — BAG Infectious Diseases Dashboard (26 cantons) | Pro |
+| `list_japan_idwr_diseases`, `download_japan_idwr_week`, `download_japan_idwr_disease_series` | Japan — IDWR weekly notifiable diseases | Pro |
+| `list_hk_chp_datasets`, `download_hk_chp_data` | Hong Kong — CHP surveillance datasets | Pro |
+| `search_china_cdc_articles`, `download_china_cdc_report`, `list_china_cdc_sentinel_reports`, `download_china_cdc_sentinel_surveillance`, `download_china_cdc_sentinel_ili`, `download_china_cdc_notifiable_diseases` | China — CDC Weekly articles, respiratory sentinel surveillance, ILI, notifiable diseases | Pro |
+| `list_singapore_moh_diseases`, `download_singapore_moh_cases`, `get_singapore_moh_summary`, `download_singapore_dengue_clusters`, `get_singapore_dengue_cluster_summary`, `download_singapore_dengue_weekly_cases`, `download_singapore_breeding_habitats` | Singapore — MOH weekly bulletin and NEA dengue clusters | Pro |
+| `list_malaysia_moh_datasets`, `download_malaysia_moh_data` | Malaysia — MOH open data (COVID-19, immunisation, …) | Pro |
+
+Every `download_*` tool writes an atomically-validated parquet into the data directory and registers it in the catalog, so the usual query/plot/analysis tools work on it immediately. Sources whose official API is known to fail are never silently replaced with synthetic sample data.
+
+```
+Compare dengue dynamics in Brazil, Singapore and Malaysia for 2024
+```
+→ `download_srag_weekly_counts` (Brazil), `download_singapore_dengue_weekly_cases`, `download_malaysia_moh_data`, then a comparative plot.
+
 ## Genomics & Biodiversity
 
 | Source | Tools |

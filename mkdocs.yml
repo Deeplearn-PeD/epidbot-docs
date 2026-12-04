@@ -64,6 +64,7 @@ nav:
     - Sandbox Tools: tools/sandbox-tools.md
     - International Data: tools/international-data.md
     - Malaria Atlas Tools: tools/malaria-atlas-tools.md
+    - Care-queue Prioritisation Tools: tools/care-queue-tools.md
     - Report Tools: tools/report-tools.md
     - EpiDash Dashboard Tools: tools/epidash-tools.md
   - Administration:

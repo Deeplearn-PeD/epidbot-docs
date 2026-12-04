@@ -1,6 +1,6 @@
 # Agent Tools Overview
 
-EpidBot's agent has access to **332 registered tools** for data operations, analysis, dashboards and collaboration, organized by category. Tools are discovered automatically by the agent — you just ask in natural language.
+EpidBot's agent has access to **376 registered tools** for data operations, analysis, dashboards, collaboration and care-queue prioritisation, organized by category. Tools are discovered automatically by the agent — you just ask in natural language.
 
 ## Tool Categories
 
@@ -49,6 +49,10 @@ See also [SIGTAP & TUSS Tools](sigtap-tuss-tools.md) (19 tools) and the 18 `ms_g
 
 Epidemiological measures, transmission models, causal inference, decision models, outbreak detection, spatial statistics, age–period–cohort and small-area estimation, survival analysis, forecasting, burden and meta-analysis — see [Advanced Methods Tools](advanced-methods-tools.md). Related: [Actuarial](actuarial-tools.md), [Multivariate](multivariate-tools.md) and [Anomaly Detection](anomaly-tools.md) pages.
 
+### Care-Queue Prioritisation
+
+Fourteen tools (Pro) that turn a hospital waiting list into an auditable, optimised schedule: data validation with privacy screening, the harm of waiting (competing risks), a multi-criteria priority index with weight-sensitivity analysis, MILP slot allocation under equity constraints (with a refusal path), multi-step pathway scheduling, discrete-event simulation and head-to-head discipline comparison, historical backtesting, NSGA-II trade-off search and a reproducible policy report — see [Care-Queue Tools](care-queue-tools.md).
+
 ### Visualization
 
 | Tool | Description |
@@ -66,7 +70,7 @@ Epidemiological measures, transmission models, causal inference, decision models
 
 ### International Data Sources
 
-Mosqlimate, WHO, ECDC (+ Atlas), World Bank, PAHO, HealthData.gov, Eurostat, UN Data, NZ Health, UKHSA, China CDC, Malaria Atlas Project, Pathoplexus, GADM and GBIF — see [International Data Tools](international-data.md) and [Malaria Atlas Tools](malaria-atlas-tools.md).
+Mosqlimate, WHO, ECDC (+ Atlas), World Bank, PAHO, HealthData.gov, Eurostat, UN Data, NZ Health, UKHSA, China CDC, Malaria Atlas Project, Pathoplexus, GADM and GBIF — see [International Data Tools](international-data.md) and [Malaria Atlas Tools](malaria-atlas-tools.md). New ready-to-use surveillance datasets (OpenDengue, Swiss BAG, Japan IDWR, Hong Kong CHP, China CDC Weekly, Singapore MOH/NEA, Malaysia MOH and Brazilian SRAG via *epidatasets*) are documented there too.
 
 ### Knowledge Base
 
@@ -162,6 +166,7 @@ Detailed documentation for each tool category:
 - [Sandbox Tools](sandbox-tools.md) - Code execution
 - [International Data Tools](international-data.md) - WHO (indicators + outbreaks), ECDC, World Bank, PAHO, Eurostat, UN Data and more
 - [Malaria Atlas Tools](malaria-atlas-tools.md) - Malaria Atlas Project (10 tools)
+- [Care-Queue Tools](care-queue-tools.md) - Waiting-list prioritisation, allocation, simulation and policy reporting (14 tools, Pro)
 - [Literature Tools](literature-tools.md) - PubMed, OpenAlex, Zotero and bibliography management
 - [Collaboration Tools](collaboration-tools.md) - Projects, Git, web content, news, snippets, external agents
 - [Report Tools](report-tools.md) - Report generation and recurring schedules

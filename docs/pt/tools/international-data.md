@@ -309,6 +309,30 @@ Identificadores de locais e variáveis são **DCIDs** do Data Commons (ex.: `cou
 
 ---
 
+## Dados de Vigilância Prontos para Uso (epidatasets)
+
+Trinta e duas ferramentas sobre a biblioteca [epidatasets](https://github.com/fccoelho/epidemiological-datasets): extratos de vigilância curados que baixam direto para parquet — sem chave de API, gravação atômica, catalogados como qualquer outro dataset. A SRAG brasileira está aberta a **todos os planos**; as demais fontes exigem **Pro** (`data_sources_all`).
+
+| Fonte (ferramentas) | Cobertura | Plano |
+|---|---|---|
+| `list_srag_resources`, `resolve_srag_municipality`, `download_srag_data`, `download_srag_weekly_counts` | Brasil — SRAG/Sivep-Gripe (síndrome respiratória aguda grave), dados por linha e agregados semanais | todos |
+| `list_opendengue_countries`, `download_opendengue_country_data`, `download_opendengue_global_data`, `download_opendengue_timeseries` | OpenDengue — contagens de casos de dengue para mais de 40 países | Pro |
+| `list_swiss_bag_topics`, `list_swiss_bag_sets`, `list_swiss_bag_cantons`, `download_swiss_bag_data` | Suíça — Painel de Doenças Infecciosas do BAG (26 cantões) | Pro |
+| `list_japan_idwr_diseases`, `download_japan_idwr_week`, `download_japan_idwr_disease_series` | Japão — IDWR, doenças de notificação semanal | Pro |
+| `list_hk_chp_datasets`, `download_hk_chp_data` | Hong Kong — datasets de vigilância do CHP | Pro |
+| `search_china_cdc_articles`, `download_china_cdc_report`, `list_china_cdc_sentinel_reports`, `download_china_cdc_sentinel_surveillance`, `download_china_cdc_sentinel_ili`, `download_china_cdc_notifiable_diseases` | China — artigos do CDC Weekly, vigilância sentinela respiratória, ILI, doenças de notificação compulsória | Pro |
+| `list_singapore_moh_diseases`, `download_singapore_moh_cases`, `get_singapore_moh_summary`, `download_singapore_dengue_clusters`, `get_singapore_dengue_cluster_summary`, `download_singapore_dengue_weekly_cases`, `download_singapore_breeding_habitats` | Singapura — boletim semanal do MOH e clusters de dengue do NEA | Pro |
+| `list_malaysia_moh_datasets`, `download_malaysia_moh_data` | Malásia — dados abertos do MOH (COVID-19, imunização, …) | Pro |
+
+Toda ferramenta `download_*` grava um parquet validado atomicamente no diretório de dados e o registra no catálogo, de modo que as ferramentas usuais de consulta/plotagem/análise funcionam sobre ele imediatamente. Fontes cuja API oficial sabidamente falha nunca são silenciosamente substituídas por dados amostrais sintéticos.
+
+```
+Compare a dinâmica da dengue no Brasil, em Singapura e na Malásia em 2024
+```
+→ `download_srag_weekly_counts` (Brasil), `download_singapore_dengue_weekly_cases`, `download_malaysia_moh_data` e, depois, um gráfico comparativo.
+
+---
+
 ## Armazenamento de Dados
 
 Todos os dados baixados são armazenados em formato parquet:

@@ -1,6 +1,6 @@
 # Visão Geral das Ferramentas do Agente
 
-O agente do EpidBot tem acesso a **332 ferramentas registradas** para operações de dados, análise, dashboards e colaboração. As ferramentas são descobertas automaticamente pelo agente — basta perguntar em linguagem natural.
+O agente do EpidBot tem acesso a **376 ferramentas registradas** para operações de dados, análise, dashboards, colaboração e priorização de filas de atendimento. As ferramentas são descobertas automaticamente pelo agente — basta perguntar em linguagem natural.
 
 !!! note "Integridade de dados"
     Todos os downloads do DATASUS são gravados de forma atômica e validados; use `cleanup_defective_datafiles` para localizar e remover parquets corrompidos/truncados (veja [Ferramentas de Dados](data-tools.md)).
@@ -52,6 +52,10 @@ Ferramentas para análise de dados:
 | `analyze_demographic_data` | Divisão demográfica |
 | `compare_multiple_datasets` | Comparar datasets |
 | `flexible_data_quality_report` | Análise de qualidade de dados |
+
+### Priorização de Filas de Atendimento
+
+Quatorze ferramentas (Pro) que transformam uma lista de espera hospitalar em uma agenda auditável e otimizada: validação de dados com triagem de privacidade, o dano da espera (riscos concorrentes), um índice de prioridade multicritério com análise de sensibilidade aos pesos, alocação MILP de vagas sob restrições de equidade (com caminho de recusa), agendamento de linhas de cuidado com múltiplas etapas, simulação de eventos discretos e comparação direta de disciplinas, backtesting histórico, busca de trade-offs com NSGA-II e um relatório de política reprodutível — veja [Ferramentas de Filas de Atendimento](care-queue-tools.md).
 
 ### Visualização
 
@@ -141,6 +145,8 @@ Ferramentas para acessar dados epidemiológicos internacionais:
 | `download_malaria_atlas_api_data` | Baixa dados admin-level WHO AFRO |
 | `list_malaria_vector_species` | Lista espécies de vetores |
 
+Novos datasets de vigilância prontos para uso (OpenDengue, Swiss BAG, Japan IDWR, Hong Kong CHP, China CDC Weekly, Singapore MOH/NEA, Malaysia MOH e a SRAG brasileira via *epidatasets*) também estão documentados em [Ferramentas de Dados Internacionais](international-data.md).
+
 ### Geração de Relatórios
 
 Ferramentas para criar relatórios formatados:
@@ -214,6 +220,7 @@ Documentação detalhada para cada categoria de ferramenta:
 - [Ferramentas de Visualização](viz-tools.md) - Ferramentas de geração de gráficos
 - [Ferramentas de Base de Conhecimento](kb-tools.md) - Ferramentas de gestão da BC
 - [Ferramentas de Dados Internacionais](international-data.md) - OMS (indicadores e surtos), ECDC, Banco Mundial, OPAS, Eurostat, UN Data e mais
+- [Ferramentas de Filas de Atendimento](care-queue-tools.md) - Priorização de listas de espera, alocação, simulação e relatório de política (14 ferramentas, Pro)
 - [Ferramentas de Relatórios](report-tools.md) - Geração de relatórios e agendamentos
 - [Ferramentas de Dashboards EpiDash](epidash-tools.md) - Construção e publicação de dashboards interativos
 - [Ferramentas de Colaboração](collaboration-tools.md) - Projetos, Git, conteúdo web, notícias, snippets
