@@ -2,6 +2,52 @@
 
 Highlights from recent EpidBot releases. For the full change history see the [repository commits](https://github.com/Deeplearn-PeD/EpiDBot/commits/main).
 
+## December 2026 (v2.10)
+
+### Care-Queue Prioritisation — from waiting list to auditable schedule (Pro)
+
+A complete toolkit for hospital waiting lists: **14 tools** that validate referral data, measure the harm of waiting, score priority, optimise the schedule and brief the secretariat.
+
+- **Validation with privacy screening** (LGPD): direct identifiers — names, birth dates, CPF/CNS — are refused by column name *or* value; only pseudonymous ids enter the tools
+- **Harm of waiting** from a cause-specific competing-risks model; **priority index** (weighted sum, MAUT, TOPSIS, VIKOR, PROMETHEE) with weight-sensitivity analysis and exact **Shapley explanations** per referral
+- **Slot allocation by MILP** with equity constraints enforced *in the model*, an automatic fairness audit and a **refusal path**: an allocation that breaches the tolerance and worsens a protected group relative to first-come-first-served comes back marked *refused* — fix the budget or the policy, never the tolerance
+- **Pathway scheduling with zero precedence violations** (verified over 10 000 randomised instances), **discrete-event simulation**, head-to-head discipline comparison with acceptance checks, **backtesting** against your own history (doubly-robust estimates with confidence intervals), **NSGA-II trade-off search** over the policy weights and a reproducible **policy report** (markdown + figures)
+- **Governance built in**: weight sets recorded with provenance, run manifests with input hashes/seed/solver status, and an implementation-readiness checklist covering committee approval, priority-inflation monitoring and shadow-mode pilots
+- **Validated at scale**: 100 000 referrals × 200 facilities × 52 periods inside the test suite, with the solver time budget honoured
+
+👉 Full guide: [Care-Queue Prioritisation Tools](tools/care-queue-tools.md) · readiness checklist in the [EpiDBot repository](https://github.com/Deeplearn-PeD/EpiDBot/blob/main/docs/queue-policy-readiness-checklist.md)
+
+### Ready-to-Use Surveillance Datasets (epidatasets)
+
+**32 new download tools** (Pro; SRAG open to all plans) over curated extracts: SRAG/Sivep-Gripe (Brazil), OpenDengue (40+ countries), Swiss BAG, Japan IDWR, Hong Kong CHP, China CDC Weekly (articles, respiratory sentinel, ILI, notifiable diseases), Singapore MOH/NEA and Malaysia MOH — atomic parquet writes, catalogued automatically, and never silently replaced with synthetic sample data.
+
+👉 Full list: [International Data Tools](tools/international-data.md)
+
+### Under the hood
+
+- Scale fixes: eligibility derived per key (34 s → 1 s at 100 k referrals), decomposed cost terms instead of an 8 GB dense tensor, sparse lazy equity constraints (HiGHS time limits are now honoured) and the orchestrator charging the whole sub-problem solve to its budget
+- The fairness audit tests the max–min wait ratio on **unrounded** group means, so solutions sitting exactly on a binding equity constraint are no longer refused by rounding noise
+
+## November 2026 (v2.9)
+
+### Run analyses on your own computer — the Local Sandbox (Pro)
+
+A small Docker *connector* on the user's machine dials **out** to the server (no open ports, no router changes); `execute_python_code` / `execute_sql_query` then run locally, with datasets prefetched and figures uploaded back into the session workspace. Guided setup in **Settings → Integrations → Local sandbox**, automatic recommendation when analyses exhaust the server sandbox, and an admin overview with an audit trail.
+
+### Knowledge base: every format, knowledge graphs, session memory
+
+Word, PowerPoint, Excel, Outlook, HTML, CSV, JSON/XML, notebooks and EPUB join PDF as embeddable sources; interactive knowledge graphs (Louvain communities, provenance, natural-language queries) and per-session memory graphs the agent can query; wiki navigation and citations fixed.
+
+### Admin and analytics
+
+All usage becomes a browsable **knowledge graph** with exploratory reports; **usage trends** (concept mentions over time, dataset access by source); an **admin MCP server** so external agents can operate EpidBot through scoped `mk_` keys with live role checks and a full audit log.
+
+### Chat, agent and reliability
+
+Image attachments with vision answers; streamed task plans; scheduled recurring reports; QGIS/GeoLibre plugin context recognition; git commit/push tools. The sandbox **heals itself** (automatic restart on the memory-wedge failure), runs with a scoped API token, and publishes multi-arch images to `ghcr.io`.
+
+👉 Full guide: [Admin MCP Server](admin/mcp-server.md)
+
 ## October 2026 (v2.8)
 
 ### Academic Discount: Self-Service Claims with Admin Review
