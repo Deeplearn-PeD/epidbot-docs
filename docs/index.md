@@ -49,7 +49,7 @@ EpidBot is built with:
 
 - **Next.js** — Primary web frontend (React, Tailwind CSS, next-intl)
 - **FastAPI** — REST API with WebSocket streaming support
-- **Pydantic-AI** — Agent framework for LLM interactions (50+ tools)
+- **Pydantic-AI** — Agent framework for LLM interactions (376 registered tools)
 - **PostgreSQL** — User accounts, sessions, messages, API keys
 - **PySUS** — Brazilian health data downloader
 - **DuckDB** — In-memory SQL engine for querying parquet files
