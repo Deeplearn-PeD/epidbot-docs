@@ -45,6 +45,7 @@ nav:
     - Data Analysis: user-guide/analysis.md
     - Knowledge Base: user-guide/knowledge-base.md
     - Sessions: user-guide/sessions.md
+    - Audit Trail & Verification: user-guide/audit.md
     - My Data: user-guide/my-data.md
     - My Plots: user-guide/my-plots.md
     - QGIS Plugin: user-guide/qgis-plugin.md
